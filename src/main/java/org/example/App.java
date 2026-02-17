@@ -1,0 +1,46 @@
+package org.example;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+public class App {
+    public static String LOAD_DRIVER = "com.mysql.cj.jdbc.Driver";
+    public static String URL = "jdbc:mysql://localhost:3306/studentdb";
+    public static  String PASSWORD = "Pranav@011202";
+    public static String USERNAME = "root";
+    public static void main(String[] args) {
+        try{
+            // load driver
+            Class.forName(LOAD_DRIVER);
+
+            // making connection
+            Connection connection = DriverManager.getConnection(URL , USERNAME , PASSWORD);
+
+            // create statement
+            Statement statement = connection.createStatement();
+            
+            // Create query 
+            String query = "SELECT * FROM students";
+            ResultSet resultSet = statement.executeQuery(query);
+
+            while(resultSet.next()) {
+                int id = resultSet.getInt("id");
+                String name = resultSet.getString("name");
+                String course = resultSet.getString("course");
+
+                System.out.println(id + " " + name + " " + course);
+            }
+
+            resultSet.close();
+            statement.close();
+            connection.close();
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
+
+
+    }
+}
